@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #define MAX 50
+#define INF 99999
 
 // -------- STRUCT --------
 struct Node
@@ -69,17 +71,22 @@ void addEdge(int src, int dest, int weight)
 // -------- DISPLAY --------
 void displayGraph(int n)
 {
+    printf("\n===== CAMPUS GRAPH =====\n");
+
     for(int i = 0; i < n; i++)
     {
-        printf("\n%s -> ", names[i]);
+        printf("\n%-18s -> ", names[i]);  
+
         struct Node* temp = adjList[i];
+
         while(temp != NULL)
         {
-            printf("%s(%dm) ", names[temp->vertex], temp->weight);
+            printf("[%s | %dm]  ", names[temp->vertex], temp->weight);
             temp = temp->next;
         }
     }
-    printf("\n");
+
+    printf("\n\n========================\n");
 }
 
 
@@ -107,12 +114,13 @@ void BFS(int start, int n)
     enqueue(start);
     visited[start] = 1;
 
-    printf("\nBFS Traversal: ");
+    printf("\n===== BFS Traversal =====\n\n");
 
     while(front <= rear)
     {
         int current = dequeue();
-        printf("%s -> ", names[current]);
+        printf("%s", names[current]);
+
         struct Node* temp = adjList[current];
 
         while(temp != NULL)
@@ -124,10 +132,112 @@ void BFS(int start, int n)
             }
             temp = temp->next;
         }
+
+        if(front <= rear)
+            printf("  ->  ");
     }
-    printf("\n");
+
+    printf("\n\n========================\n");
 }
 
+void printPath(int parent[], int j)
+{
+    if(parent[j] == -1)
+        return;
+
+    printPath(parent, parent[j]);
+    printf(" -> %s", names[j]);
+}
+
+int getIndexByName(char input[])
+{
+    for(int i = 0; i < 30; i++)
+    {
+        if(strcmp(input, names[i]) == 0)
+            return i;
+    }
+    return -1;
+}
+
+void dijkstra(int start, int end, int n)
+{
+    int dist[MAX], visitedD[MAX], parent[MAX];
+
+    for(int i = 0; i < n; i++)
+    {
+        dist[i] = INF;
+        visitedD[i] = 0;
+        parent[i] = -1;
+    }
+
+    dist[start] = 0;
+
+    for(int i = 0; i < n - 1; i++)
+    {
+        int min = INF, u = -1;
+
+        for(int j = 0; j < n; j++)
+        {
+            if(!visitedD[j] && dist[j] < min)
+            {
+                min = dist[j];
+                u = j;
+            }
+        }
+
+        if(u == -1) break;
+
+        visitedD[u] = 1;
+
+        struct Node* temp = adjList[u];
+
+        while(temp != NULL)
+        {
+            int v = temp->vertex;
+            int weight = temp->weight;
+
+            if(!visitedD[v] && dist[u] + weight < dist[v])
+            {
+                dist[v] = dist[u] + weight;
+                parent[v] = u;
+            }
+
+            temp = temp->next;
+        }
+    }
+
+    // FINAL OUTPUT
+    printf("\n====================================\n");
+    printf(" SHORTEST ROUTE\n");
+    printf("====================================\n");
+
+    printf("\nFrom: %s\nTo  : %s\n", names[start], names[end]);
+
+    if(dist[end] == INF)
+    {
+        printf("\nNo path found.\n");
+        return;
+    }
+
+    printf("\nDistance: %dm\n", dist[end]);
+
+    printf("Path: %s", names[start]);
+    printPath(parent, end);
+
+    printf("\n\n====================================\n");
+}
+
+void showLocations()
+{
+    printf("\n===== AVAILABLE LOCATIONS =====\n\n");
+
+    for(int i = 0; i < 30; i++)
+    {
+        printf("%-2d. %s\n", i, names[i]);
+    }
+
+    printf("\n===============================\n");
+}
 
 int main()
 {
@@ -187,12 +297,16 @@ int main()
     int choice;
     while(1)
     {
-        printf("\n\n--- MENU ---");
+        printf("\n============================");
+        printf("\n   CAMPUS NAVIGATION MENU");
+        printf("\n============================");
         printf("\n1. Display Graph");
         printf("\n2. BFS Traversal");
-        printf("\n3. Exit");
+        printf("\n3. Shortest Path");
+        printf("\n4. Show All Locations");
+        printf("\n5. Exit");
+        printf("\n----------------------------");
         printf("\nEnter choice: ");
-        scanf("%d", &choice);
 
         switch(choice)
         {
@@ -205,8 +319,36 @@ int main()
                 break;
 
             case 3:
-                exit(0);
+            {
+                char src[50], dest[50];
+
+                printf("\nEnter source location: ");
+                scanf(" %[^\n]", src);
+
+                printf("Enter destination: ");
+                scanf(" %[^\n]", dest);
+
+                int s = getIndexByName(src);
+                int d = getIndexByName(dest);
+
+                if(s == -1 || d == -1)
+                {
+                    printf("\nInvalid location name!\n");
+                }
+                else
+                {
+                    dijkstra(s, d, 30);
+                }
+
                 break;
+            }
+
+            case 4:
+                showLocations();
+                break;
+
+            case 5:
+                exit(0);
 
             default:
                 printf("Invalid choice\n");
