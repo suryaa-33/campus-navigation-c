@@ -1,8 +1,8 @@
 # Campus Navigation System
 
 ## Contributors
-- Ayaan Kadiri (@ayaankadiri) - 25BCE1949
-- Boyina Suryaa (@suryaa-33) - 25BCE1867
+- Ayaan Kadiri ([@ayaankadiri](https://github.com/ayaankadiri))- 25BCE1949
+- Boyina Suryaa ([@suryaa-33](https://github.com/suryaa-33)) - 25BCE1867
 
 
 ## Description
