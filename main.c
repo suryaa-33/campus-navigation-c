@@ -146,6 +146,12 @@ void printPath(int parent[], int j)
     printf(" -> %s", names[j]);
 }
 
+void toLowerCase(char str[])
+{
+    for(int i = 0; str[i]; i++)
+        str[i] = tolower(str[i]);
+}
+
 int getIndexByName(char input[])
 {
     char tempInput[50];
@@ -243,12 +249,6 @@ void showLocations()
     }
 
     printf("\n===============================\n");
-}
-
-void toLowerCase(char str[])
-{
-    for(int i = 0; str[i]; i++)
-        str[i] = tolower(str[i]);
 }
 
 int main()
