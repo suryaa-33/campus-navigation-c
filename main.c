@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 #define MAX 50
 #define INF 99999
 
@@ -147,9 +148,17 @@ void printPath(int parent[], int j)
 
 int getIndexByName(char input[])
 {
-    for (int i = 0; i < 30; i++)
+    char tempInput[50];
+    strcpy(tempInput, input);
+    toLowerCase(tempInput);   
+
+    for(int i = 0; i < 30; i++)
     {
-        if (strcmp(input, names[i]) == 0)
+        char tempName[50];
+        strcpy(tempName, names[i]);
+        toLowerCase(tempName);   
+
+        if(strcmp(tempInput, tempName) == 0)
             return i;
     }
     return -1;
@@ -234,6 +243,12 @@ void showLocations()
     }
 
     printf("\n===============================\n");
+}
+
+void toLowerCase(char str[])
+{
+    for(int i = 0; str[i]; i++)
+        str[i] = tolower(str[i]);
 }
 
 int main()
