@@ -7,10 +7,10 @@ Each location is a node and paths between them are edges with distances.
 We have implemented BFS traversal to explore the campus.
 
 ## Features
-- Graph representation using adjacency list
-- BFS traversal
-- Real campus locations with distances
-- Menu-driven program
+- BFS Traversal
+- Dijkstra Shortest Path
+- Real campus navigation system
+- User input (source & destination)
 
 ## Technologies Used
 - C Programming
