@@ -1,5 +1,9 @@
-# campus-navigation-c
 # Campus Navigation System
+
+## Contributors
+- Ayaan Kadiri (@ayaankadiri) - 25BCE1949
+- Boyina Suryaa (@suryaa-33) - 25BCE1867
+
 
 ## Description
 This project represents our college campus as a graph using C.
@@ -23,11 +27,3 @@ gcc main.c -o main
 ## Sample Locations
 Gymkhana, Library, A Block, B Block, Hostel, etc.
 
-## Future Improvements
-- Shortest path using Dijkstra algorithm
-- User input for source and destination
-- Better UI
-
-## Team Members
-- Ayaan Kadiri - 25BCE1949
-- Boyina Suryaa - 25BCE1867
